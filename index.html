@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Angel</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        color: #fff;
+        overflow-x: hidden;
+    }
+    .center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 100vh;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 3em;
+        margin-bottom: 20px;
+        animation: fadeIn 2s ease-in-out;
+    }
+    #letter {
+        max-width: 600px;
+        font-size: 1.2em;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        text-align: left;
+        margin-top: 20px;
+    }
+    #startButton {
+        padding: 15px 30px;
+        font-size: 1.5em;
+        border: none;
+        border-radius: 10px;
+        background-color: #ff6b81;
+        color: #fff;
+        cursor: pointer;
+        margin-top: 30px;
+        animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .heart {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: red;
+        transform: rotate(45deg);
+        animation: float 5s linear infinite;
+        opacity: 0.7;
+    }
+    .heart::before,
+    .heart::after {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: red;
+        border-radius: 50%;
+    }
+    .heart::before {
+        top: -5px;
+        left: 0;
+    }
+    .heart::after {
+        left: 5px;
+        top: 0;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+<div class="center">
+    <h1>Happy Birthday, My Angel 🎂❤️</h1>
+    <button id="startButton">Start Surprise 🎵💖</button>
+    <p id="letter"></p>
+    <p style="margin-top:20px; font-weight:bold;">Forever yours… I love you, my beautiful angel 💕</p>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+    <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const bgMusic = document.getElementById("bgMusic");
+    const startButton = document.getElementById("startButton");
+    const letterEl = document.getElementById("letter");
+
+    const text = `For my cute, sweet little baby, the love of my life, the mother of my children, I want to wish a happy birthday to the cutest girl in the world — the girl who made my life so bright and beautiful, the girl who brought the smile back to my face. I love you and appreciate you so much more than you think. I’m so lucky to have such a sweet and pure soul like you.
+
+On your birthday, I want to remind you how much you mean to me. You are the most precious part of my life, and no words will ever be enough to describe how deeply I love you and how obsessed I am with you, my love. No matter where life takes us, I’ll always be by your side — supporting you, cherishing you, and loving you with all my heart, because you deserve it and even more.
+
+I love you, my beautiful angel. 💕`;
+
+    // Typewriter function
+    let i = 0;
+    function typeWriter() {
+        if (i < text.length) {
+            letterEl.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 40);
+        }
+    }
+
+    // Generate hearts
+    function createHearts() {
+        for(let i=0; i<30; i++){
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+            document.body.appendChild(heart);
+        }
+    }
+
+    // Start button click
+    startButton.addEventListener("click", () => {
+        bgMusic.play();
+        typeWriter();
+        createHearts();
+        startButton.style.display = "none";
+    });
+</script>
+</body>
+</html>
